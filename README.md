@@ -1,6 +1,6 @@
 # encsniff
 
-A small Rust crate for sniffing common non-UTF-8 text encodings at the head of a file or byte slice. It detects only patterns with byte-perfect signatures — no heuristics. It returns an action (use as is, strip BOM, or warn — naming the encoding where it can) and a copy-pasteable `iconv` hint when conversion is needed.
+A small Rust crate for sniffing common non-UTF-8 text encodings at the head of a file or byte slice. It detects only patterns with byte-perfect signatures, no heuristics. It returns an action (use as is, strip BOM, or warn, naming the encoding where it can) and a copy-pasteable `iconv` hint when conversion is needed.
 
 Companion to [`encsniff-go`](https://github.com/excelano/encsniff-go).
 
@@ -56,12 +56,12 @@ warning verdict added later.
 `WarnUnknown` is not an exception to the no-guessing rule. Naming a single-byte
 encoding would be a guess; saying the bytes are not UTF-8 is not, because UTF-8
 is a decidable grammar. The verdict is "definitely not UTF-8, and I cannot tell
-you which encoding it is" — and the hint that comes with it is worded as
+you which encoding it is", and the hint that comes with it is worded as
 something to try rather than as a claim about the file.
 
 The scan window is 4 KB, so a character straddling its end arrives truncated.
 Truncation is never reported as invalid: only a byte that could not appear where
-it did counts. The cost of that rule is one quiet case — a file ending on a lone
+it did counts. The cost of that rule is one quiet case: a file ending on a lone
 lead byte reads as clean, because it is indistinguishable from a character cut
 in half. Real legacy exports put high bytes in front of ASCII repeatedly, so
 they are flagged on the first such pair.
